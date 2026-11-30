@@ -1,20 +1,31 @@
 # Helene Award Check
 
-Check the FEMA figures in a draft recovery briefing before it goes out. Give the checker a CSV and a quarter-end date. It returns the supported amounts, flags discrepancies, and shows which transactions support each result.
+Reconcile FEMA obligations in a draft recovery briefing to the transactions recorded by quarter end.
 
-**Try the [offline walkthrough](walkthrough.html).** On the file page, choose **Download raw file**, open it in your browser, and select **Mar 2026 · Simulated draft**. Inspect the two later transactions, then apply the correction. The walkthrough also lets you explore earlier published reports and export their reconciliations.
+**Two later obligations explain the $86.3 million overstatement** in a simulated March 2026 draft. Real FEMA records support $200.0 million through March 31 for the worksheet. The draft used the later balance of $286.3 million.
 
-**The checker flags an $86,331,747.57 cutoff difference** in a simulated March 2026 draft using real FEMA obligation records. The draft uses a later balance of $286,345,207.02. The supported March 31 amount is $200,013,459.45, and the checker shows the two transactions that explain the difference.
+[Power BI walkthrough](#explore-the-cutoff-in-power-bi) · [Run the CLI example](#run-the-example) · [Control evidence](#control)
 
-![CLI excerpt for the simulated March draft, showing the flagged balance and the two transactions posted after the cutoff.](march-cutoff.png)
+![Power BI worksheet activity for the March 2026 cutoff, showing $200.0 million through quarter end and $86.3 million across two later transactions.](power-bi/previews/Worksheet%20activity.png)
+
+*Worksheet 4341. The transaction dates and FEMA record IDs explain the difference between the quarter-end and captured balances.*
 
 ## Explore the cutoff in Power BI
 
 Clone the repo or download and extract its ZIP. Open [the Power BI project](power-bi/Helene%20Award%20Check.pbip) in free Power BI Desktop on Windows and select **Refresh now** to load the embedded data. On **Published reconciliation**, choose one of the four quarter ends and open the state appendix from the category table. On **Worksheet activity**, start with **2026-03-31** and **4341**. The balance through cutoff is **$200,013,459.45**. The two later transactions add **$86,331,747.57**, producing the captured balance of **$286,345,207.02**. The record IDs trace the amounts back to the pinned OpenFEMA responses.
 
-[See the Power BI worksheet activity page](power-bi/previews/Worksheet%20activity.png). The report uses the November 12, 2026 capture and the same validated integer-cent records as the CLI. To rebuild the embedded data after changing the pinned inputs, run `python power-bi/export_snapshot.py` and refresh the project. Use the CLI to check a new draft CSV.
+<details>
+<summary>See the published reconciliation page</summary>
+
+![Power BI reconciliation comparing published obligations with the rebuilt FEMA totals by category.](power-bi/previews/Published%20reconciliation.png)
+
+</details>
+
+The report uses the November 12, 2026 capture and the same validated integer-cent records as the CLI. To rebuild the embedded data after changing the pinned inputs, run `python power-bi/export_snapshot.py` and refresh the project.
 
 ## Run the example
+
+**[Try the offline walkthrough](walkthrough.html).** Choose **Download raw file**, open it in your browser, and select **Mar 2026 · Simulated draft**. Inspect the two later transactions, then apply the correction. You can also explore earlier published reports and export their reconciliations.
 
 Python 3.10 or newer. From the repo root, with no packages to install or API keys to set:
 
@@ -34,6 +45,13 @@ python check.py review examples/march-reviewed.csv --as-of 2026-03-31
 For PW 4341 the output lists **+$80,000,228.17 on April 23** and **+$6,331,519.40 on October 21**. The corrected draft passes all four checks. [FEMA record query for PW 4341](https://www.fema.gov/api/open/v2/PublicAssistanceGrantAwardActivities?%24filter=disasterNumber%20eq%204827%20and%20pwNumber%20eq%204341).
 
 The same cutoff affected more than the example row. Of 2,339 worksheets with March 31 activity, 131 had a different balance by the capture date. Another 762 first appeared after March 31. The JSON output reports these counts for the selected cutoff.
+
+<details>
+<summary>See the CLI output for the simulated draft</summary>
+
+![CLI output showing the flagged March balance and the two obligations recorded after the cutoff.](march-cutoff.png)
+
+</details>
 
 ## Check your own draft
 
