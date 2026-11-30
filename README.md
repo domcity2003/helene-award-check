@@ -58,6 +58,10 @@ The JSON records the proposed and supported amounts in integer cents, every incl
 | `1` | The checker returned results and at least one figure needs review |
 | `2` | Input or evidence validation blocked the run |
 
+## Control
+
+The cutoff check is a detective reporting control. It addresses the risk that a quarterly recovery briefing includes FEMA obligations posted after quarter end or omits a reduction effective by the cutoff. Run it each quarter before publishing, and rerun it if the draft or source capture changes. The reporting preparer runs the check. A reviewer examines flagged lines, resolves differences, and retains the final draft and JSON export with the supported amounts, included and later transactions, source hashes, and reference report pages.
+
 ## Evidence and scope
 
 The checker verifies the hashes, disaster scope, page counts, and record IDs of four [pinned OpenFEMA responses](data/openfema/acquisition.json). It sums signed award activity in integer cents through the inclusive UTC cutoff. Across four supported dates, **32 category balances match at published precision**: 24 to the cent and eight to the dollar.
