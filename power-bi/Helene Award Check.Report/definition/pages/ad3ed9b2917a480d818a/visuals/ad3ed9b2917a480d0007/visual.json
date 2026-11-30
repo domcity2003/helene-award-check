@@ -1,0 +1,294 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ad3ed9b2917a480d0007",
+  "position": {
+    "x": 24,
+    "y": 337,
+    "width": 1232,
+    "height": 319,
+    "z": 7000,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Obligation Date"
+                }
+              },
+              "queryRef": "Worksheet activity.Obligation Date",
+              "nativeQueryRef": "Obligation Date",
+              "displayName": "Obligation date UTC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Timing"
+                }
+              },
+              "queryRef": "Worksheet activity.Timing",
+              "nativeQueryRef": "Timing",
+              "displayName": "Timing"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Signed amount"
+                }
+              },
+              "queryRef": "Worksheet activity.Signed amount",
+              "nativeQueryRef": "Signed amount",
+              "displayName": "Signed amount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Applicant"
+                }
+              },
+              "queryRef": "Worksheet activity.Applicant",
+              "nativeQueryRef": "Applicant",
+              "displayName": "Applicant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Version"
+                }
+              },
+              "queryRef": "Worksheet activity.Version",
+              "nativeQueryRef": "Version",
+              "displayName": "Version"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "FEMA Record ID"
+                }
+              },
+              "queryRef": "Worksheet activity.FEMA Record ID",
+              "nativeQueryRef": "FEMA Record ID",
+              "displayName": "FEMA Record ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "OpenFEMA URL"
+                }
+              },
+              "queryRef": "Worksheet activity.OpenFEMA URL",
+              "nativeQueryRef": "OpenFEMA URL",
+              "displayName": "Captured query"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Worksheet activity"
+                  }
+                },
+                "Property": "Obligation Date"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fixedWidth'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Worksheet activity.Obligation Date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "112D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Worksheet activity.Timing"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "140D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Worksheet activity.Signed amount"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "230D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Worksheet activity.Applicant"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Worksheet activity.Version"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "270D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Worksheet activity.FEMA Record ID"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "215D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Worksheet activity.OpenFEMA URL"
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "urlIcon": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

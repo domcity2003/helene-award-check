@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Helene Award Check"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e076533d-3231-494c-88ea-a9cd13010f4e"
+  }
+}

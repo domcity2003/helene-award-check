@@ -1,0 +1,12 @@
+{
+  "name": "Portfolio.json",
+  "dataColors": [
+    "#206b54",
+    "#b66835",
+    "#586c8c",
+    "#879477"
+  ],
+  "foreground": "#163f38",
+  "background": "#ffffff",
+  "tableAccent": "#206b54"
+}

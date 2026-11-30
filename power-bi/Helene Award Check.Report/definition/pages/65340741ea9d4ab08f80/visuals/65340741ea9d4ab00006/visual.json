@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "65340741ea9d4ab00006",
+  "position": {
+    "x": 24,
+    "y": 211,
+    "width": 1232,
+    "height": 111,
+    "z": 6000,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Category checks"
+                    }
+                  },
+                  "Property": "Rebuilt obligations"
+                }
+              },
+              "queryRef": "Category checks.Rebuilt obligations",
+              "nativeQueryRef": "Rebuilt obligations",
+              "displayName": "Rebuilt obligations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Category checks"
+                    }
+                  },
+                  "Property": "Published reference"
+                }
+              },
+              "queryRef": "Category checks.Published reference",
+              "nativeQueryRef": "Published reference",
+              "displayName": "Published reference"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Category checks"
+                    }
+                  },
+                  "Property": "Comparable difference"
+                }
+              },
+              "queryRef": "Category checks.Comparable difference",
+              "nativeQueryRef": "Comparable difference",
+              "displayName": "Difference at source precision"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Category checks"
+                    }
+                  },
+                  "Property": "Category matches"
+                }
+              },
+              "queryRef": "Category checks.Category matches",
+              "nativeQueryRef": "Category matches",
+              "displayName": "Category matches"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163f38'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

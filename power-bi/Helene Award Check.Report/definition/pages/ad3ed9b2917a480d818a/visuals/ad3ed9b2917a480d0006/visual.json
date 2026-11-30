@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ad3ed9b2917a480d0006",
+  "position": {
+    "x": 24,
+    "y": 211,
+    "width": 1232,
+    "height": 111,
+    "z": 6000,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Through cutoff"
+                }
+              },
+              "queryRef": "Worksheet activity.Through cutoff",
+              "nativeQueryRef": "Through cutoff",
+              "displayName": "Through cutoff"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Later activity"
+                }
+              },
+              "queryRef": "Worksheet activity.Later activity",
+              "nativeQueryRef": "Later activity",
+              "displayName": "Later activity"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Worksheet activity"
+                    }
+                  },
+                  "Property": "Captured balance"
+                }
+              },
+              "queryRef": "Worksheet activity.Captured balance",
+              "nativeQueryRef": "Captured balance",
+              "displayName": "Captured balance"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#163f38'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

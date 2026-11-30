@@ -1,0 +1,75 @@
+table 'Worksheet activity'
+
+	measure 'Signed amount' = SUM('Worksheet activity'[Signed Cents]) / 100
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'Through cutoff' = IF(HASONEVALUE('Worksheet activity'[Cutoff]), CALCULATE([Signed amount], 'Worksheet activity'[Timing] = "Through cutoff"))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'Later activity' = IF(HASONEVALUE('Worksheet activity'[Cutoff]), CALCULATE([Signed amount], 'Worksheet activity'[Timing] = "After cutoff"))
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	measure 'Captured balance' = IF(HASONEVALUE('Worksheet activity'[Cutoff]), [Signed amount])
+		formatString: "$#,0.00;($#,0.00);$0.00"
+
+	column 'Cutoff'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Cutoff
+
+	column 'Worksheet'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Worksheet
+
+	column 'Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Obligation Date'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Obligation Date
+
+	column 'Timing'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Timing
+
+	column 'Signed Cents'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Signed Cents
+
+	column 'Applicant'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Applicant
+
+	column 'Version'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Version
+
+	column 'FEMA Record ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FEMA Record ID
+
+	column 'OpenFEMA URL'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: OpenFEMA URL
+		dataCategory: WebUrl
+
+	partition 'Worksheet activity' = m
+		mode: import
+		source =
+				let
+				    Content = Binary.Decompress(Binary.FromText(ActivitySnapshot, BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Csv.Document(Content, [Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Fields = Table.PromoteHeaders(Rows, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Fields, {{"Cutoff", type text}, {"Worksheet", type text}, {"Category", type text}, {"Obligation Date", type text}, {"Timing", type text}, {"Signed Cents", Int64.Type}, {"Applicant", type text}, {"Version", Int64.Type}, {"FEMA Record ID", type text}, {"OpenFEMA URL", type text}}, "en-US")
+				in
+				    Typed

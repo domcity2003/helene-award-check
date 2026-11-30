@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 review.json
 /captures/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

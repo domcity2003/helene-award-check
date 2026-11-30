@@ -8,6 +8,12 @@ Check the FEMA figures in a draft recovery briefing before it goes out. Give the
 
 ![CLI excerpt for the simulated March draft, showing the flagged balance and the two transactions posted after the cutoff.](march-cutoff.png)
 
+## Explore the cutoff in Power BI
+
+Clone the repo or download and extract its ZIP. Open [the Power BI project](power-bi/Helene%20Award%20Check.pbip) in free Power BI Desktop on Windows and select **Refresh now** to load the embedded data. On **Published reconciliation**, choose one of the four quarter ends and open the state appendix from the category table. On **Worksheet activity**, start with **2026-03-31** and **4341**. The balance through cutoff is **$200,013,459.45**. The two later transactions add **$86,331,747.57**, producing the captured balance of **$286,345,207.02**. The record IDs trace the amounts back to the pinned OpenFEMA responses.
+
+[See the Power BI worksheet activity page](power-bi/previews/Worksheet%20activity.png). The report uses the November 12, 2026 capture and the same validated integer-cent records as the CLI. To rebuild the embedded data after changing the pinned inputs, run `python power-bi/export_snapshot.py` and refresh the project. Use the CLI to check a new draft CSV.
+
 ## Run the example
 
 Python 3.10 or newer. From the repo root, with no packages to install or API keys to set:
